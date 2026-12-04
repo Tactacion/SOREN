@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: in real mode the React app posts a PDF to the Flask API, the pipeline turns it into a Manim script with Claude, Manim renders the script to an MP4 with an ElevenLabs voiceover, and questions about the video are answered by Gemini from video frames and text.">
+  <title>SOREN overview: PDF to narrated video, and questions about the video</title>
+  <desc>Boxes for the React app, the Flask API, the pipeline, the Q&amp;A code, the rendered MP4 and the external services (Claude API, Manim, ElevenLabs, Gemini API), with labelled arrows for what moves between them.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="469" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- row 1: external services used while generating and rendering -->
+  <rect x="506" y="56" width="148" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="580" y="84" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Claude API</text>
+  <text x="580" y="103" text-anchor="middle" font-size="12" fill="#52514e">analysis, plan, code</text>
+
+  <rect x="746" y="56" width="148" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="820" y="84" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">ElevenLabs</text>
+  <text x="820" y="103" text-anchor="middle" font-size="12" fill="#52514e">voiceover audio</text>
+
+  <!-- row 2: the path of a PDF -->
+  <rect x="26" y="196" width="148" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="100" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">React app</text>
+  <text x="100" y="243" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">App.jsx</text>
+
+  <rect x="266" y="196" width="148" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="340" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Flask API</text>
+  <text x="340" y="243" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">server.py</text>
+
+  <rect x="506" y="196" width="148" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="580" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pipeline</text>
+  <text x="580" y="243" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">main.py</text>
+
+  <rect x="746" y="196" width="148" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="820" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Manim</text>
+  <text x="820" y="243" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">manim render -ql</text>
+
+  <!-- row 3: the path of a question -->
+  <rect x="26" y="336" width="148" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="100" y="364" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Gemini API</text>
+  <text x="100" y="383" text-anchor="middle" font-size="12" fill="#52514e">answers questions</text>
+
+  <rect x="266" y="336" width="148" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="340" y="364" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Q&amp;A</text>
+  <text x="340" y="383" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">/api/doubt</text>
+
+  <rect x="746" y="336" width="148" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="820" y="364" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">MP4</text>
+  <text x="820" y="383" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">output/&lt;pdf&gt;/</text>
+
+  <!-- React app <-> Flask API -->
+  <line x1="174" y1="217" x2="266" y2="217" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="208" text-anchor="middle" font-size="12" fill="#52514e">PDF, question</text>
+  <line x1="266" y1="239" x2="174" y2="239" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="256" text-anchor="middle" font-size="12" fill="#52514e">video, answer</text>
+
+  <!-- Flask API -> Pipeline -> Manim -->
+  <line x1="414" y1="228" x2="506" y2="228" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="219" text-anchor="middle" font-size="12" fill="#52514e">PDF path</text>
+  <line x1="654" y1="228" x2="746" y2="228" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="700" y="219" text-anchor="middle" font-size="12" fill="#52514e">video1.py</text>
+
+  <!-- Pipeline <-> Claude API -->
+  <line x1="569" y1="196" x2="569" y2="120" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="561" y="162" text-anchor="end" font-size="12" fill="#52514e">prompts</text>
+  <line x1="591" y1="120" x2="591" y2="196" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="599" y="162" font-size="12" fill="#52514e">JSON, code</text>
+
+  <!-- Manim <-> ElevenLabs -->
+  <line x1="809" y1="196" x2="809" y2="120" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="801" y="162" text-anchor="end" font-size="12" fill="#52514e">narration</text>
+  <line x1="831" y1="120" x2="831" y2="196" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="839" y="162" font-size="12" fill="#52514e">audio</text>
+
+  <!-- Manim -> MP4 -->
+  <line x1="820" y1="260" x2="820" y2="336" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="830" y="302" font-size="12" fill="#52514e">writes</text>
+
+  <!-- Flask API <-> Q&A -->
+  <line x1="329" y1="260" x2="329" y2="336" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="321" y="302" text-anchor="end" font-size="12" fill="#52514e">question, time</text>
+  <line x1="351" y1="336" x2="351" y2="260" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="359" y="302" font-size="12" fill="#52514e">answer</text>
+
+  <!-- MP4 -> Q&A -->
+  <line x1="746" y1="368" x2="414" y2="368" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="580" y="359" text-anchor="middle" font-size="12" fill="#52514e">up to 16 frames (ffmpeg)</text>
+
+  <!-- Q&A <-> Gemini API -->
+  <line x1="266" y1="357" x2="174" y2="357" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="348" text-anchor="middle" font-size="12" fill="#52514e">frames, text</text>
+  <line x1="174" y1="379" x2="266" y2="379" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="396" text-anchor="middle" font-size="12" fill="#52514e">answer</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="26" y="430" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="48" y="442" font-size="12" fill="#52514e">code in eos/</text>
+  <rect x="146" y="430" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="168" y="442" font-size="12" fill="#52514e">file on disk</text>
+  <rect x="262" y="430" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="284" y="442" font-size="12" fill="#52514e">external service or tool</text>
+</svg>

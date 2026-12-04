@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="How one scene becomes code: the generator asks Claude for the scene code, a second Claude call validates it, failed validations go through fix and validate again for up to 6 rounds, after that the scene is rewritten from scratch, and the cleaned scene bodies are wrapped into one Manim script.">
+  <title>The per-scene generate, validate and fix loop in generator.py</title>
+  <desc>A scene goes to Generate, then Validate. PERFECT leads to Clean up and Wrap, which writes video1.py. Issues in rounds 1 to 5 go to Fix and back to Validate. Issues in round 6 go to Rewrite, whose output goes to Clean up.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="459" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- input: one planned scene -->
+  <rect x="28" y="48" width="164" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="110" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Scene</text>
+  <text x="110" y="95" text-anchor="middle" font-size="12" fill="#52514e">from the planner</text>
+
+  <!-- main row -->
+  <rect x="28" y="188" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="110" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Generate</text>
+  <text x="110" y="235" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_initial_generation</text>
+  <rect x="170" y="196" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <rect x="262" y="188" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="344" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Validate</text>
+  <text x="344" y="235" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_validate_code</text>
+  <rect x="404" y="196" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <rect x="496" y="188" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="578" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Clean up</text>
+  <text x="578" y="235" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_final_cleanup</text>
+
+  <rect x="730" y="188" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="812" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Wrap all scenes</text>
+  <text x="812" y="235" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_wrap</text>
+
+  <!-- lower row -->
+  <rect x="262" y="328" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="344" y="356" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Fix</text>
+  <text x="344" y="375" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_fix_code</text>
+  <rect x="404" y="336" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <rect x="496" y="328" width="164" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="578" y="356" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Rewrite</text>
+  <text x="578" y="375" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">_emergency_fix</text>
+  <rect x="638" y="336" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <rect x="730" y="328" width="164" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="812" y="356" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Manim script</text>
+  <text x="812" y="375" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">video1.py</text>
+
+  <!-- Scene -> Generate -->
+  <line x1="110" y1="112" x2="110" y2="188" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="120" y="154" font-size="12" fill="#52514e">title, narration, beats</text>
+
+  <!-- Generate -> Validate -> Clean up -> Wrap -->
+  <line x1="192" y1="220" x2="262" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="227" y="211" text-anchor="middle" font-size="12" fill="#52514e">code</text>
+  <line x1="426" y1="220" x2="496" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="461" y="211" text-anchor="middle" font-size="12" fill="#52514e">PERFECT</text>
+  <line x1="660" y1="220" x2="730" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="695" y="211" text-anchor="middle" font-size="12" fill="#52514e">body</text>
+
+  <!-- Wrap -> Manim script -->
+  <line x1="812" y1="252" x2="812" y2="328" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="822" y="294" font-size="12" fill="#52514e">writes</text>
+
+  <!-- Validate <-> Fix (rounds 1 to 5) -->
+  <line x1="333" y1="252" x2="333" y2="328" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="325" y="286" text-anchor="end" font-size="12" fill="#52514e">issues,</text>
+  <text x="325" y="301" text-anchor="end" font-size="12" fill="#52514e">rounds 1-5</text>
+  <line x1="355" y1="328" x2="355" y2="252" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="363" y="312" font-size="12" fill="#52514e">code</text>
+
+  <!-- Validate -> Rewrite (round 6) -->
+  <polyline points="406,252 406,284 556,284 556,328" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="481" y="275" text-anchor="middle" font-size="12" fill="#52514e">issues, round 6</text>
+
+  <!-- Rewrite -> Clean up -->
+  <line x1="600" y1="328" x2="600" y2="252" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="608" y="301" font-size="12" fill="#52514e">code</text>
+
+  <!-- legend -->
+  <rect x="28" y="420" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="50" y="432" font-size="12" fill="#52514e">method in generator.py</text>
+  <rect x="210" y="420" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="232" y="432" font-size="12" fill="#52514e">makes one Claude call</text>
+  <rect x="386" y="420" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="408" y="432" font-size="12" fill="#52514e">file on disk</text>
+  <rect x="504" y="420" width="14" height="14" rx="3" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="526" y="432" font-size="12" fill="#52514e">input</text>
+</svg>
