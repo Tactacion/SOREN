@@ -206,8 +206,12 @@ class VideoContextExtractor:
             frame_interval = 2.0  # Every 2 seconds
             timestamps = [max(0, timestamp - (i * frame_interval)) for i in range(15, -1, -1)]
 
+            # opt: one ffmpeg run per distinct timestamp - early ones all clamp to 0 (16 runs -> 1 at t=0)
+            captured = {}
             for ts in timestamps:
-                frame = self._capture_single_frame(video_path, ts)
+                frame = captured.get(ts)
+                if frame is None:
+                    frame = captured[ts] = self._capture_single_frame(video_path, ts)
                 if frame:
                     frames.append(frame)
 
